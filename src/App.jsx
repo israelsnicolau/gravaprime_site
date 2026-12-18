@@ -16,12 +16,18 @@ import { registrarVisita } from "./data/loja";
 
 function Site() {
   const visitaRegistrada = useRef(false);
+
+  useEffect(() => {
+    document.title = "GravaPrime";
+  }, []);
+
   useEffect(() => {
     if (!visitaRegistrada.current) {
       registrarVisita();
       visitaRegistrada.current = true;
     }
   }, []);
+
   useEffect(() => {
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -88,9 +94,6 @@ function Site() {
 }
 
 function App() {
-  useEffect(() => {
-    document.title = "GravaPrime";
-  }, []);
   return (
     <HashRouter>
       <Routes>

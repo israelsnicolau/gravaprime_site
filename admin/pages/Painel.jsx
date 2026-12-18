@@ -27,16 +27,17 @@ const menus = [
 ];
 
 function Painel() {
-  useEffect(() => {
-    document.title = autenticado
-      ? "GravaPrime | Painel Administrativo"
-      : "GravaPrime | Acesso Administrativo";
-  }, [autenticado]);
   const [autenticado, setAutenticado] = useState(
     () => sessionStorage.getItem("sessaoGravaPrime") === "true",
   );
 
   const [pagina, setPagina] = useState("Visão geral");
+
+  useEffect(() => {
+    document.title = autenticado
+      ? "GravaPrime | Painel Administrativo"
+      : "GravaPrime | Acesso Administrativo";
+  }, [autenticado]);
 
   function entrar() {
     sessionStorage.setItem("sessaoGravaPrime", "true");
