@@ -1,0 +1,33 @@
+.admin-barra { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:15px; margin-bottom:22px; }
+.admin-barra p, .admin-aviso { color:#67736d; font-size:14px; line-height:1.6; }
+.admin-aviso { margin:0 0 16px; }
+.admin-primario, .admin-perigo, .admin-acoes button, .admin-modal button { display:inline-flex; gap:8px; align-items:center; justify-content:center; padding:10px 14px; border:1px solid #dedbd5; border-radius:9px; font:inherit; font-size:14px; font-weight:600; color:var(--verde-petroleo); background:var(--branco); cursor:pointer; }
+.admin-primario, .admin-modal button.admin-primario { background:var(--verde-petroleo); color:var(--branco); border-color:var(--verde-petroleo); }
+.admin-perigo, .admin-acoes .admin-perigo, .admin-modal button.admin-perigo { color:#b42318; background:#fff4f3; border-color:#efccc8; }
+.admin-primario svg, .admin-perigo svg, .admin-acoes svg { width:17px; height:17px; }
+.admin-acoes { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.admin-categoria { flex-wrap:wrap; }
+.admin-categoria .admin-acoes { margin-left:auto; }
+.admin-categoria p { font-size:13px; color:#67736d; margin-top:4px; }
+.admin-modal { width:min(92vw,540px); max-height:90dvh; margin:auto; padding:0; border:1px solid #ddd; border-radius:18px; color:var(--verde-petroleo); background:var(--branco); }
+.admin-modal::backdrop { background:rgba(25,58,70,.45); }
+.admin-modal-form { padding:24px; display:flex; flex-direction:column; gap:18px; }
+.admin-modal-header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.admin-modal-header h2 { font-size:22px; }
+.admin-modal-header button { padding:8px; }
+.admin-modal-header svg { width:19px; height:19px; }
+.admin-modal-campos { display:flex; flex-direction:column; gap:14px; }
+.admin-modal-campos label { display:flex; flex-direction:column; gap:7px; font-size:14px; font-weight:600; }
+.admin-modal-campos input,.admin-modal-campos select,.admin-modal-campos textarea { min-width:0; width:100%; padding:11px; border:1px solid #dedbd5; border-radius:9px; color:var(--preto); background:white; font:inherit; font-weight:400; }
+.admin-modal-campos input:focus,.admin-modal-campos select:focus,.admin-modal-campos textarea:focus { outline:2px solid var(--verde-salvia); }
+.admin-preview { display:block; width:120px; height:120px; object-fit:contain; }
+.admin-erro { color:#b42318; font-size:14px; line-height:1.5; }
+.admin-modal-acoes { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
+.admin-relatorio { margin-top:24px; padding:22px; background:white; border:1px solid #e7e9e4; border-radius:18px; }
+.admin-relatorio h2 { font-size:20px; margin-bottom:16px; }
+.admin-relatorio-linha { display:flex; justify-content:space-between; gap:15px; padding:12px 0; border-top:1px solid #e7e9e4; }
+.admin-tabela { overflow-x:auto; }
+.admin-tabela table { width:100%; border-collapse:collapse; white-space:nowrap; font-size:14px; }
+.admin-tabela th,.admin-tabela td { padding:12px; text-align:left; border-bottom:1px solid #e7e9e4; }
+.admin-relatorio .admin-aviso { margin:12px 0 0; }
+@media(max-width:480px) { .admin-modal-form {padding:18px;} .admin-relatorio {padding:15px;} .admin-acoes button {font-size:12px;padding:8px;} }

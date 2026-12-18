@@ -1,0 +1,236 @@
+.contato {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  background-color: var(--verde-petroleo);
+  width: 94%;
+  max-width: 1400px;
+  margin: 50px auto;
+  padding: 70px 5%;
+  border-radius: 24px;
+  box-sizing: border-box;
+}
+
+.contato-chamada {
+  animation: entradaContato 0.9s ease-out backwards;
+}
+
+.contato-chamada h2 {
+  color: var(--branco);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+
+.contato-chamada p {
+  color: var(--branco);
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 480px;
+  opacity: 0.85;
+}
+
+.contato-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contato-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: var(--branco);
+  color: var(--verde-petroleo);
+  text-decoration: none;
+  padding: 25px;
+  border-radius: 16px;
+  animation: entradaContato 0.9s ease-out backwards;
+
+  transition:
+    transform 0.7s ease,
+    box-shadow 0.7s ease,
+    background-color 0.5s ease;
+}
+
+.contato-card > svg:first-child {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  color: var(--verde-petroleo);
+
+  transition:
+    color 0.5s ease,
+    transform 0.7s ease;
+}
+
+.contato-informacoes {
+  flex: 1;
+  min-width: 0;
+}
+
+.contato-informacoes h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.contato-informacoes p {
+  color: var(--preto);
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+.contato-seta {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--laranja);
+
+  transition: transform 0.7s ease;
+}
+
+.contato-card:hover {
+  background-color: var(--bege);
+  transform: scale(1.04);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.contato-card:hover > svg:first-child {
+  color: var(--laranja);
+  transform: scale(1.1);
+}
+
+.contato-card:hover .contato-seta {
+  transform: translate(4px, -4px);
+}
+
+.contato-card:active {
+  transform: scale(0.98);
+}
+
+.contato-card:focus-visible {
+  outline: 2px solid var(--laranja);
+  outline-offset: 4px;
+}
+
+.contato-card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.contato-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.contato-card:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes entradaContato {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .contato {
+    gap: 35px;
+    padding: 50px 4%;
+  }
+
+  .contato-chamada h2 {
+    font-size: 38px;
+  }
+
+  .contato-chamada p {
+    font-size: 16px;
+  }
+
+  .contato-card {
+    padding: 20px;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contato {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 40px 5%;
+    margin: 30px auto;
+    border-radius: 20px;
+  }
+
+  .contato-chamada {
+    text-align: center;
+  }
+
+  .contato-chamada h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+  }
+
+  .contato-chamada p {
+    max-width: 100%;
+    font-size: 15px;
+  }
+
+  .contato-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contato-chamada h2 {
+    font-size: 28px;
+  }
+
+  .contato-card {
+    padding: 18px 15px;
+    gap: 12px;
+    border-radius: 12px;
+  }
+
+  .contato-informacoes h3 {
+    font-size: 17px;
+  }
+
+  .contato-informacoes p {
+    font-size: 12px;
+  }
+
+  .contato-card > svg:first-child {
+    width: 25px;
+    height: 25px;
+  }
+
+  .contato-seta {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contato *,
+  .contato *::before,
+  .contato *::after {
+    animation: none;
+    transition: none;
+  }
+
+  .contato-card:hover,
+  .contato-card:active,
+  .contato-card:hover > svg:first-child,
+  .contato-card:hover .contato-seta {
+    transform: none;
+  }
+}

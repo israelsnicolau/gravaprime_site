@@ -1,0 +1,126 @@
+.carrinho-flutuante {
+  position: fixed;
+  bottom: 110px;
+  right: 30px;
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--verde-petroleo);
+  color: var(--branco);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1000;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+  transition:
+    background-color 0.6s ease,
+    transform 0.8s ease,
+    box-shadow 0.8s ease;
+
+  animation: entradaCarrinho 0.8s ease-out;
+}
+
+.carrinho-icone {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.8;
+}
+
+.carrinho-contador {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 50px;
+
+  background-color: var(--laranja);
+  color: var(--branco);
+  border: 2px solid var(--branco);
+
+  font-size: 12px;
+  font-weight: 700;
+  box-sizing: border-box;
+}
+
+.carrinho-flutuante:hover {
+  background-color: var(--laranja);
+  transform: scale(1.08);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.carrinho-flutuante:active {
+  transform: scale(0.95);
+}
+
+.carrinho-flutuante:hover .carrinho-contador {
+  background-color: var(--verde-petroleo);
+}
+
+@keyframes entradaCarrinho {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.carrinho-flutuante:focus-visible {
+  outline: 3px solid var(--verde-salvia);
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .carrinho-flutuante {
+    bottom: 20px;
+    right: 20px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .carrinho-icone {
+    width: 25px;
+    height: 25px;
+  }
+
+  .carrinho-contador {
+    min-width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrinho-flutuante {
+    animation: none;
+    transition: none;
+  }
+
+  .carrinho-flutuante:hover,
+  .carrinho-flutuante:active {
+    transform: none;
+  }
+}
+
+.carrinho-flutuante.oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  animation: none;
+}

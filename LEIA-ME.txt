@@ -1,0 +1,17 @@
+ATUALIZAÇÃO GRAVAPRIME — PAINEL DEMONSTRATIVO
+
+1. Faça backup (ou commit) do projeto gravaprime_site.
+2. Extraia o ZIP na pasta raiz do projeto, mantendo as pastas admin e src.
+3. Aceite substituir somente os arquivos incluídos no ZIP.
+4. Rode npm run dev. Não é necessário instalar dependências.
+5. Acesse http://localhost:5173/#/914587075014352589485068 (usuário gravaprime, senha 1234).
+
+A atualização inclui módulos de produtos, categorias, destaques, configurações e relatórios.
+Os produtos podem ser adicionados, editados e excluídos. Categorias utilizadas não podem ser excluídas até mover/remover seus produtos. Destaques têm até 3 posições.
+O catálogo, banner, carrinho, contatos, rodapé e todos os links de WhatsApp passam a utilizar os dados compartilhados.
+Os dados ficam em localStorage, apenas nesse navegador e origem. Imagens aceitas: JPG, PNG ou WebP de até 1 MB cada. O armazenamento total é limitado pelo navegador.
+Os relatórios contam sessões por aba, acessos à página pública, seleções no carrinho, cliques para orçamento e cliques de contato. Não medem visitantes globais nem mensagens efetivamente enviadas.
+A autenticação é apenas demonstrativa e não protege dados privados.
+A camada de dados src/data/loja.js poderá ser substituída por uma integração com banco de dados.
+CSS básico dos modais e relatórios incluído separadamente, sem substituir os estilos existentes do painel.
+Build Vite concluído e funções da camada local testadas. A interface não foi testada interativamente no navegador nesta entrega.

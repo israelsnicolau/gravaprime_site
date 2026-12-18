@@ -1,0 +1,241 @@
+/* Seção de soluções */
+
+.solucoes {
+  background-color: var(--branco);
+  padding: 60px 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.solucoes h2 {
+  color: var(--verde-petroleo);
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 35px;
+}
+
+/* Container dos cards */
+
+.solucoes-card {
+  display: flex;
+  gap: 12px;
+  height: 420px;
+  width: 100%;
+}
+
+/* Card individual */
+
+.solucao {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  transition: flex 0.8s ease;
+}
+
+/* Imagem de fundo */
+
+.solucao img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  transition: transform 0.8s ease;
+}
+
+/* Degradê sobre a imagem */
+
+.solucao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.15) 65%,
+    transparent
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Conteúdo dos cards */
+
+.solucao .conteudo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 25px;
+  color: var(--branco);
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.solucao .conteudo h3 {
+  font-size: clamp(17px, 2vw, 28px);
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Descrição inicialmente recolhida */
+
+.solucao .conteudo p {
+  font-size: 15px;
+  line-height: 1.6;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin: 0;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s ease,
+    max-height 0.8s ease,
+    margin 0.6s ease;
+}
+
+/* Primeiro card expandido por padrão */
+
+.solucoes-card:not(:hover):not(:focus-within) .solucao:first-child {
+  flex: 3;
+}
+
+.solucoes-card:not(:hover):not(:focus-within) .solucao:first-child p {
+  opacity: 1;
+  max-height: 250px;
+  margin-top: 12px;
+  transform: translateY(0);
+}
+
+/* Expansão ao passar o mouse */
+
+.solucoes-card .solucao:hover,
+.solucoes-card .solucao:focus-within {
+  flex: 3;
+}
+
+.solucao:hover .conteudo p,
+.solucao:focus-within .conteudo p {
+  opacity: 1;
+  max-height: 250px;
+  margin-top: 12px;
+  transform: translateY(0);
+}
+
+/* Aproximação suave da fotografia */
+
+.solucao:hover img,
+.solucao:focus-within img {
+  transform: scale(1.04);
+}
+
+/* Linha decorativa inferior */
+
+.solucao::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+  background-color: var(--laranja);
+  z-index: 3;
+  transition: width 0.8s ease;
+}
+
+.solucao:hover::after,
+.solucao:focus-within::after {
+  width: 100%;
+}
+
+/* Foco por teclado */
+
+.solucao:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 4px;
+}
+
+/* Tablets */
+
+@media (max-width: 1024px) {
+  .solucoes {
+    padding: 45px 4%;
+  }
+
+  .solucoes h2 {
+    font-size: 30px;
+  }
+
+  .solucoes-card {
+    height: 380px;
+    gap: 10px;
+  }
+
+  .solucao .conteudo {
+    padding: 15px;
+  }
+}
+
+/* Celulares e dispositivos sem hover */
+
+@media (max-width: 768px), (hover: none) {
+  .solucoes {
+    padding: 40px 5%;
+  }
+
+  .solucoes h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+  }
+
+  .solucoes-card {
+    flex-direction: column;
+    height: auto;
+    gap: 15px;
+  }
+
+  .solucoes-card .solucao {
+    flex: none !important;
+    min-height: 280px;
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .solucao .conteudo {
+    padding: 20px;
+  }
+
+  .solucao .conteudo h3 {
+    font-size: 24px;
+  }
+
+  .solucao .conteudo p {
+    max-height: none;
+    opacity: 1;
+    margin-top: 10px;
+    transform: none;
+    font-size: 14px;
+  }
+
+  .solucao:hover img {
+    transform: none;
+  }
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  .solucao,
+  .solucao img,
+  .solucao .conteudo p,
+  .solucao::after {
+    transition: none;
+  }
+}
